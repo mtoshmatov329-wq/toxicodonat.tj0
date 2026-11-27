@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>TOXICO — Донат Магазин</title>
+<style>
+:root{--bg:#0b0914;--c:#161326;--c2:#211c3b;--b:#3b2d6e;--t:#fff;--s:#9ca3af;--g:linear-gradient(135deg,#9333ea,#ec4899)}
+body.light{--bg:#f3f4f6;--c:#fff;--c2:#e5e7eb;--b:#d1d5db;--t:#111827;--s:#4b5563}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t);padding:14px 14px 85px;max-width:480px;margin:auto}
+#intro{position:fixed;inset:0;background:radial-gradient(circle,#2a0e4d,#080512);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;pointer-events:none;animation:hi .5s forwards 2.2s}
+@keyframes hi{to{opacity:0;visibility:hidden;display:none}}
+.ilogo{font-size:44px;font-weight:900;letter-spacing:8px;background:linear-gradient(90deg,#f0abfc,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:zg 1s ease-out}
+@keyframes zg{0%{opacity:0;transform:scale(.6);letter-spacing:18px}100%{opacity:1;transform:scale(1);letter-spacing:8px}}
+.iwel{color:#e9d5ff;font-size:14px;font-weight:700;margin-top:10px;opacity:0;animation:ft .6s forwards .5s}
+.ibar{width:160px;height:4px;background:rgba(255,255,255,.1);border-radius:10px;margin-top:18px;overflow:hidden}
+.ifill{height:100%;width:0;background:var(--g);animation:fb 1.8s forwards .3s}
+@keyframes ft{to{opacity:1}}@keyframes fb{to{width:100%}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top h1{font-size:24px;font-weight:900;letter-spacing:3px;color:#d946ef}
+.badge{font-size:11px;padding:4px 10px;border-radius:12px;background:var(--c);border:1px solid var(--b);color:#c084fc}
+.scr{display:none}.scr.act{display:block}
+.gcard{border-radius:20px;padding:18px;margin-bottom:14px;cursor:pointer;display:flex;align-items:center;gap:15px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.g-ff{background:linear-gradient(135deg,#431407,#9a3412 60%,#ea580c);border:1px solid #fb923c}
+.g-pb{background:linear-gradient(135deg,#422006,#854d0e 60%,#ca8a04);border:1px solid #facc15}
+.g-tg{background:linear-gradient(135deg,#2e1065,#6b21a8 60%,#a855f7);border:1px solid #e879f9}
+.gico{width:58px;height:58px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.gtag{display:inline-block;font-size:10px;font-weight:900;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.18);color:#fff;margin-bottom:4px}
+.gbtn{background:rgba(255,255,255,.2);color:#fff;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:900}
+.grid{display:none;grid-template-columns:1fr 1fr;gap:12px}.grid.act{display:grid}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.price{font-size:16px;font-weight:900;color:#e879f9;margin:8px 0 10px}
+.btn{width:100%;padding:12px;background:var(--g);color:#fff;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.bpaid{width:100%;padding:14px;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:none;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(34,197,94,.4)}
+.bsec{width:100%;padding:10px;background:var(--c2);color:var(--t);border:1px solid var(--b);border-radius:12px;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px}
+.ocard{background:linear-gradient(145deg,var(--c),var(--c2));border:1px solid var(--b);border-left:4px solid #d946ef;border-radius:16px;padding:14px;margin-bottom:12px}
+.otop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.oid{background:rgba(217,70,239,.18);color:#f0abfc;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:900}
+.otime{font-size:11px;color:var(--s);font-weight:700}
+.omid{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.obot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed var(--b);font-size:12px}
+.st{display:inline-block;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--b);font-size:14px;font-weight:700;cursor:pointer}
+.srow:last-child{border:none}.srow input[type=checkbox]{width:20px;height:20px}
+.lbtn{padding:7px 11px;border-radius:8px;border:none;background:var(--c2);color:var(--t);font-weight:700;font-size:12px;margin-left:4px}.lbtn.act{background:#9333ea;color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:var(--c);border-top:1px solid var(--b);display:flex;padding:10px 0;z-index:500}
+.ni{flex:1;text-align:center;color:var(--s);font-size:11px;font-weight:700;cursor:pointer}.ni.act{color:#d946ef}
+#mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;padding:10px;overflow-y:auto}
+.mb{background:var(--c);border:1px solid #a855f7;border-radius:20px;padding:14px;max-width:440px;margin:6px auto}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid var(--b);background:var(--bg);color:var(--t);margin:6px 0 12px;font-size:14px}
+.sber{background:linear-gradient(135deg,#0f3d24,#166534);border:1px solid #4ade80;border-radius:14px;padding:11px;margin:10px 0;color:#fff}
+.fbtn{display:block;padding:18px;background:var(--bg);border:1.5px dashed #a855f7;border-radius:12px;text-align:center;font-weight:700;margin-bottom:14px;cursor:pointer;color:#e9d5ff}
+</style>
+</head>
+<body>
+<div id="intro"><div class="ilogo">TOXICO</div><div class="iwel" data-t="sub">Добро пожаловать в игровой магазин</div><div class="ibar"><div class="ifill"></div></div></div>
+<div class="top"><h1>TOXICO</h1><span class="badge">⚡ 5–15 мин</span></div>
+
+<div id="s-home" class="scr act">
+  <div id="gmenu">
+    <p style="font-size:15px;font-weight:800;color:var(--s);margin-bottom:14px" data-t="cg">Выберите игру или сервис:</p>
+    <div class="gcard g-ff" onclick="opG('ff','Free Fire')">
+      <div class="gico">🔥</div>
+      <div style="flex:1"><span class="gtag">ХИТ ПРОДАЖ</span><div style="font-size:19px;font-weight:900;color:#fff">Free Fire</div><div style="font-size:12px;color:#fed7aa;margin-top:2px" data-t="ffs">Алмазы и ваучеры по Player ID</div></div>
+      <div class="gbtn">Открыть ›</div>
+    </div>
+    <div class="gcard g-pb" onclick="opG('pubg','PUBG Mobile')">
+      <div class="gico">🪖</div>
+      <div style="flex:1"><span class="gtag">5–10 МИН</span><div style="font-size:19px;font-weight:900;color:#fff">PUBG Mobile</div><div style="font-size:12px;color:#fef08a;margin-top:2px" data-t="pbs">Пополнение UC по ID</div></div>
+      <div class="gbtn">Открыть ›</div>
+    </div>
+    <div class="gcard g-tg" onclick="opG('stars','TG Звёзды')">
+      <div class="gico">⭐</div>
+      <div style="flex:1"><span class="gtag">БЕЗ ВХОДА</span><div style="font-size:19px;font-weight:900;color:#fff">Telegram Звёзды</div><div style="font-size:12px;color:#f3e8ff;margin-top:2px" data-t="tgs">Звёзды по @username</div></div>
+      <div class="gbtn">Открыть ›</div>
+    </div>
+  </div>
+
+  <div id="gcat" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <button type="button" class="bsec" style="width:auto;margin:0;padding:8px 14px" onclick="bkG()" data-t="bkg">← Все игры</button>
+      <b id="gname" style="font-size:16px;color:#e879f9"></b>
+    </div>
+    <div id="g-ff" class="grid">
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>110 Алмазов</b></div><div><div class="price">90 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','110 Алмазов',90)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>341 Алмаз</b></div><div><div class="price">260 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','341 Алмаз',260)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>572 Алмаза</b></div><div><div class="price">410 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','572 Алмаза',410)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>1166 Алмазов</b></div><div><div class="price">741 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','1166 Алмазов',741)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>6160 Алмазов</b></div><div><div class="price">3 653 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','6160 Алмазов',3653)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>Ваучер неделя</b><div style="font-size:11px;color:#34d399;font-weight:700">450 алм.</div></div><div><div class="price">175 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','Ваучер неделя (450 алм.)',175)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💎</div><b>Ваучер месяц</b><div style="font-size:11px;color:#34d399;font-weight:700">2600 алм.</div></div><div><div class="price">610 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('Free Fire','Ваучер месяц (2600 алм.)',610)">Купить</button></div></div>
+    </div>
+    <div id="g-pubg" class="grid">
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💵</div><b>60 UC</b></div><div><div class="price">95 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('PUBG Mobile','60 UC',95)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💵</div><b>325 UC</b></div><div><div class="price">470 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('PUBG Mobile','325 UC',470)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💵</div><b>660 UC</b></div><div><div class="price">930 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('PUBG Mobile','660 UC',930)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">💰</div><b>1800 UC</b></div><div><div class="price">2 350 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('PUBG Mobile','1800 UC',2350)">Купить</button></div></div>
+    </div>
+    <div id="g-stars" class="grid">
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">⭐</div><b>50 Звёзд</b></div><div><div class="price">80 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('TG Звёзды','50 Звёзд',80)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">⭐</div><b>100 Звёзд</b></div><div><div class="price">168 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('TG Звёзды','100 Звёзд',168)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">⭐</div><b>250 Звёзд</b></div><div><div class="price">387 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('TG Звёзды','250 Звёзд',387)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">⭐</div><b>500 Звёзд</b></div><div><div class="price">684 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('TG Звёзды','500 Звёзд',684)">Купить</button></div></div>
+      <div class="card"><div><div style="font-size:32px;margin-bottom:6px">⭐</div><b>1000 Звёзд</b><div style="font-size:11px;color:#34d399;font-weight:700">Выгодно</div></div><div><div class="price">1 481 ₽</div><button type="button" class="btn" data-t="buy" onclick="buy('TG Звёзды','1000 Звёзд',1481)">Купить</button></div></div>
+    </div>
+  </div>
+</div>
+<div id="s-orders" class="scr">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 data-t="ord">Мои заказы</h3><button type="button" class="bsec" style="width:auto;margin:0;padding:6px 10px" onclick="syncBot();drawO()">🔄</button></div>
+  <div id="olist"></div>
+</div>
+
+<div id="s-prof" class="scr">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+    <div class="ocard" style="border-left:1px solid var(--b)"><small style="color:var(--s)" data-t="cnt">ЗАКАЗОВ</small><div style="font-size:20px;font-weight:900;margin-top:4px">📦 <span id="scnt">0</span></div></div>
+    <div class="ocard" style="border-left:1px solid var(--b)"><small style="color:var(--s)" data-t="spn">ПОТРАЧЕНО</small><div style="font-size:20px;font-weight:900;margin-top:4px">💰 <span id="ssp">0</span> ₽</div></div>
+  </div>
+  <button type="button" class="btn" style="margin-bottom:14px" onclick="nav('home')" data-t="gsh">Перейти к покупкам</button>
+  <div class="ocard" style="border-left:1px solid var(--b);padding:4px 12px">
+    <div class="srow"><span data-t="lng">🌐 Язык</span><div><button type="button" class="lbtn" id="ltj" onclick="setL('tj')">Тоҷикӣ</button><button type="button" class="lbtn act" id="lru" onclick="setL('ru')">Русский</button></div></div>
+    <div class="srow"><span data-t="thm">🌙 Тёмный режим</span><input type="checkbox" id="th" checked onchange="document.body.className=this.checked?'':'light'"></div>
+    <div class="srow" onclick="window.open('https://t.me')"><span data-t="sup">💬 Поддержка</span><span>›</span></div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="ni act" id="nhome" onclick="nav('home')">⊞<br><span data-t="nh">Главная</span></div>
+  <div class="ni" id="norders" onclick="nav('orders')">🕒<br><span data-t="no">Заказы</span></div>
+  <div class="ni" id="nprof" onclick="nav('prof')">👤<br><span data-t="np">Профиль</span></div>
+</div>
+
+<div id="mod"><div class="mb">
+  <div id="st1">
+    <div class="mh"><h3 data-t="s1t">Данные получателя</h3><button type="button" style="background:none;border:none;color:var(--s);font-size:22px" onclick="clM()">✕</button></div>
+    <small id="idlbl" style="color:var(--s)">Введите ваш Player ID:</small>
+    <input type="text" id="pid" oninput="chkId(this)">
+    <div id="tgw"><small style="color:var(--s)" data-t="ytg">Ваш Telegram для связи:</small><input type="text" id="tg" placeholder="@username или любой текст"></div>
+    <button type="button" class="btn" onclick="go2()" data-t="tpb">Перейти к оплате →</button>
+    <button type="button" class="bsec" onclick="clM()" data-t="cnb">Отмена</button>
+  </div>
+  <div id="st2" style="display:none">
+    <div class="mh"><h3 data-t="s2t">Оплата заказа</h3><button type="button" style="background:none;border:none;color:var(--s);font-size:22px" onclick="clM()">✕</button></div>
+    <div class="ocard" style="border-left:1px solid var(--b);font-size:13px;line-height:1.45;padding:9px 11px;margin-bottom:8px">
+      <b id="onum"></b> • <span id="mtit"></span><br>
+      <span id="ridl">ID</span>: <b id="spid"></b><br>
+      <div id="rtgr">Telegram: <b id="stg"></b></div>
+      <span data-t="sum">Сумма:</span> <b style="color:#e879f9" id="mpr"></b>
+    </div>
+    <div class="sber">
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#bbf7d0;margin-bottom:6px"><span>🟢 СБЕРБАНК • СБП</span><span>БЫСТРЫЙ ПЕРЕВОД</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.28);padding:8px 10px;border-radius:10px"><b style="font-size:15px">+7 930 990-20-13</b><button type="button" style="background:#22c55e;color:#052e16;border:none;padding:6px 10px;border-radius:8px;font-weight:900" onclick="cpN()" data-t="cp">Копировать</button></div>
+    </div>
+    <button type="button" class="bpaid" onclick="go3()" data-t="pdb">✅ Я оплатил заказ</button>
+    <button type="button" class="bsec" onclick="go1()" data-t="bkb">← Назад</button>
+  </div>
+  <div id="st3" style="display:none">
+    <div class="mh"><h3 data-t="s3t">Отправка чека</h3><button type="button" style="background:none;border:none;color:var(--s);font-size:22px" onclick="clM()">✕</button></div>
+    <label for="file" class="fbtn" id="flbl" data-t="pfl">📎 Выбрать фото чека</label>
+    <input type="file" id="file" accept="image/*" style="display:none" onchange="pkF()">
+    <button type="button" class="btn" id="sbtn" onclick="snd()" data-t="snh">📤 Отправить фото чека</button>
+    <button type="button" class="bsec" onclick="go2()" data-t="bkb">← Назад</button>
+  </div>
+  <div id="st4" style="display:none;text-align:center;padding:16px 4px">
+    <div style="font-size:54px;margin-bottom:10px">🎉</div>
+    <h3 style="color:#4ade80;font-size:20px;margin-bottom:8px" data-t="okt">Спасибо за заказ!</h3>
+    <p style="font-size:13px;color:var(--s);line-height:1.5;margin-bottom:18px" data-t="okd">Ваш чек успешно отправлен. Мы уже проверяем оплату — пополнение придёт в течение 5–15 минут!</p>
+    <button type="button" class="btn" onclick="clM();nav('orders')" data-t="tob">Перейти в мои заказы</button>
+  </div>
+</div></div>
+<script>
+setTimeout(function(){var i=document.getElementById('intro');if(i)i.remove();},2300);
+var T='9297189109:AAHirDk8vRiDoIFm6fiSbWd-lhhXg8Cmf3Y',C='7960481843',API='https://api.'+'telegram.org/bot'+T+'/';
+var cG='',cP='',cPr=0,cN=0,cL='ru';
+var D={
+  ru:{sub:'Добро пожаловать в игровой магазин',cg:'Выберите игру или сервис:',ffs:'Алмазы и ваучеры по Player ID',pbs:'Пополнение UC по ID',tgs:'Звёзды по @username',bkg:'← Все игры',buy:'Купить',ord:'Мои заказы',cnt:'ЗАКАЗОВ',spn:'ПОТРАЧЕНО',gsh:'Перейти к покупкам',lng:'🌐 Язык',thm:'🌙 Тёмный режим',sup:'💬 Поддержка',nh:'Главная',no:'Заказы',np:'Профиль',s1t:'Данные получателя',ytg:'Ваш Telegram для связи:',tpb:'Перейти к оплате →',cnb:'Отмена',s2t:'Оплата заказа',sum:'Сумма:',cp:'Копировать',pdb:'✅ Я оплатил заказ',bkb:'← Назад',s3t:'Отправка чека',pfl:'📎 Выбрать фото чека',snh:'📤 Отправить фото чека',okt:'Спасибо за заказ!',okd:'Ваш чек успешно отправлен. Мы уже проверяем оплату — пополнение придёт в течение 5–15 минут!',tob:'Перейти в мои заказы',w:'⏳ Ожидает проверки',ok:'✅ Успешно',no_st:'❌ Заказ отменён',emp:'Заказов пока нет'},
+  tj:{sub:'Хуш омадед ба мағозаи бозиҳо',cg:'Бозӣ ё хизматрасониро интихоб кунед:',ffs:'Алмосҳо ва ваучерҳо бо Player ID',pbs:'Пур кардани UC бо ID',tgs:'Ситораҳо бо @username',bkg:'← Ҳамаи бозиҳо',buy:'Харидан',ord:'Фармоишҳои ман',cnt:'ФАРМОИШҲО',spn:'ХАРҶ ШУД',gsh:'Гузаштан ба харид',lng:'🌐 Забон',thm:'🌙 Ҳолати торик',sup:'💬 Дастгирӣ',nh:'Асосӣ',no:'Фармоишҳо',np:'Профил',s1t:'Маълумоти қабулкунанда',ytg:'Telegram-и шумо:',tpb:'Гузаштан ба пардохт →',cnb:'Бекор кардан',s2t:'Пардохти фармоиш',sum:'Маблағ:',cp:'Нусхабардорӣ',pdb:'✅ Ман пардохт кардам',bkb:'← Ба қафо',s3t:'Фиристодани чек',pfl:'📎 Интихоби сурати чек',snh:'📤 Фиристодани чек',okt:'Ташаккур барои фармоиш!',okd:'Чеки шумо бомуваффақият фиристода шуд. Дар давоми 5–15 дақиқа ворид мешавад!',tob:'Гузаштан ба фармоишҳо',w:'⏳ Интизори тасдиқ',ok:'✅ Муваффақ',no_st:'❌ Фармоиш бекор шуд',emp:'Ҳоло фармоиш нест'}
+};
+function setL(l){cL=l;document.getElementById('lru').className='lbtn'+(l==='ru'?' act':'');document.getElementById('ltj').className='lbtn'+(l==='tj'?' act':'');document.querySelectorAll('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(D[l]&&D[l][k])e.innerText=D[l][k];});drawO();}
+function opG(id,t){document.getElementById('gmenu').style.display='none';document.getElementById('gcat').style.display='block';document.getElementById('gname').innerText=t;document.getElementById('g-ff').className='grid'+(id==='ff'?' act':'');document.getElementById('g-pubg').className='grid'+(id==='pubg'?' act':'');document.getElementById('g-stars').className='grid'+(id==='stars'?' act':'');}
+function bkG(){document.getElementById('gcat').style.display='none';document.getElementById('gmenu').style.display='block';}
+function nav(s){document.getElementById('s-home').className='scr'+(s==='home'?' act':'');document.getElementById('s-orders').className='scr'+(s==='orders'?' act':'');document.getElementById('s-prof').className='scr'+(s==='prof'?' act':'');document.getElementById('nhome').className='ni'+(s==='home'?' act':'');document.getElementById('norders').className='ni'+(s==='orders'?' act':'');document.getElementById('nprof').className='ni'+(s==='prof'?' act':'');if(s==='home')bkG();if(s==='orders'){syncBot();drawO();}if(s==='prof'){syncBot();drawP();}}
+function shS(n){for(var i=1;i<=4;i++){var el=document.getElementById('st'+i);if(el)el.style.display=(i===n)?'block':'none';}}
+function go1(){shS(1);}function go3(){shS(3);}function clM(){document.getElementById('mod').style.display='none';}
+function chkId(el){if(cG!=='TG Звёзды'){el.value=el.value.replace(/\D/g,'');}}
+function buy(g,p,pr){cG=g;cP=p;cPr=pr;cN=Math.floor(10000+Math.random()*90000);var inp=document.getElementById('pid'),tw=document.getElementById('tgw');inp.value='';if(g==='TG Звёзды'){document.getElementById('idlbl').innerText=(cL==='tj'?'Ники шумо дар Telegram:':'Введите ваш ник в Telegram:');inp.placeholder='@username';inp.setAttribute('inputmode','text');tw.style.display='none';}else{document.getElementById('idlbl').innerText=(cL==='tj'?'Танҳо Player ID-ро ворид кунед:':'Введите ваш Player ID (только цифры):');inp.placeholder='1234567890';inp.setAttribute('inputmode','numeric');tw.style.display='block';}go1();document.getElementById('mod').style.display='block';}
+function go2(){var pid=document.getElementById('pid').value.trim(),tg=document.getElementById('tg').value.trim();if(cG==='TG Звёзды'){if(!pid)return alert(cL==='tj'?'Ники Telegram-ро ворид кунед!':'Введите ваш Telegram!');document.getElementById('ridl').innerText='Telegram';document.getElementById('rtgr').style.display='none';}else{if(!pid||!/^\d+$/.test(pid))return alert(cL==='tj'?'Player ID бояд танҳо аз рақамҳо иборат бошад!':'Введите корректный Player ID (только цифры)!');if(!tg)return alert(cL==='tj'?'Telegram-ро ворид кунед!':'Введите ваш Telegram для связи!');document.getElementById('ridl').innerText='Player ID';document.getElementById('rtgr').style.display='block';document.getElementById('stg').innerText=tg;}document.getElementById('onum').innerText=(cL==='tj'?'Фармоиш №':'Заказ №')+cN;document.getElementById('mtit').innerText=cG+' — '+cP;document.getElementById('spid').innerText=pid;document.getElementById('mpr').innerText=cPr+' ₽';shS(2);}
+function cpN(){if(navigator.clipboard)navigator.clipboard.writeText('+79309902013');alert(cL==='tj'?'Рақам нусхабардорӣ шуд!':'Номер скопирован!');}
+function pkF(){var f=document.getElementById('file');if(f.files&&f.files.length)document.getElementById('flbl').innerText='✅ '+f.files.item(0).name;}
+function getO(){var s=null;try{s=localStorage.getItem('txo');}catch(e){}if(!s){var m=document.cookie.match(/(?:^|; )txo=([^;]*)/);if(m)s=decodeURIComponent(m.at(1));}if(!s&&window.name&&window.name.indexOf('TXO:')===0){s=window.name.slice(4);}try{return JSON.parse(s||'[]');}catch(e){return[];}}
+function setO(l){var s=JSON.stringify(l);try{localStorage.setItem('txo',s);}catch(e){}try{document.cookie='txo='+encodeURIComponent(s)+';path=/;max-age=315360000';}catch(e){}try{window.name='TXO:'+s;}catch(e){}}
+function nowFull(){var d=new Date(),p=function(n){return n<10?'0'+n:n;};return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' • '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+function compressImg(file,cb){var r=new FileReader();r.onload=function(e){var img=new Image();img.onload=function(){var cv=document.createElement('canvas'),m=1000,w=img.width,h=img.height;if(w>m||h>m){if(w>h){h=Math.round(h*m/w);w=m;}else{w=Math.round(w*m/h);h=m;}}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);cv.toBlob(function(bl){cb(bl||file);},'image/jpeg',0.82);};img.onerror=function(){cb(file);};img.src=e.target.result;};r.onerror=function(){cb(file);};r.readAsDataURL(file);}
+function snd(){var pid=document.getElementById('pid').value.trim(),tg=(cG==='TG Звёзды')?pid:document.getElementById('tg').value.trim(),f=document.getElementById('file'),b=document.getElementById('sbtn');if(!f.files||!f.files.length)return alert(cL==='tj'?'Сурати чекро интихоб кунед!':'Выберите фото чека!');var rawFile=f.files.item(0),tm=nowFull();b.disabled=true;b.innerText='⏳...';compressImg(rawFile,function(blob){var fd=new FormData();fd.append('chat_id',C);fd.append('photo',blob,'check.jpg');fd.append('caption','☣️ ЗАКАЗ №'+cN+' [TOXICO]\n🕒 Время: '+tm+'\n🎮 Игра: '+cG+'\n📦 Пакет: '+cP+' ('+cPr+' ₽)\n🆔 Получатель: '+pid+'\n💬 ТГ: '+tg);fd.append('reply_markup',JSON.stringify({inline_keyboard:[[{text:'✅ Подтвердить',callback_data:'ok_'+cN},{text:'❌ Отменить',callback_data:'no_'+cN}]]}));var xhr=new XMLHttpRequest();xhr.open('POST',API+'sendPhoto',true);xhr.onload=function(){if(xhr.status>=200&&xhr.status<300){var res=JSON.parse(xhr.responseText);var l=getO();l.unshift({id:cN,mid:res.result?res.result.message_id:0,g:cG,p:cP,pr:cPr,pid:pid,dt:tm,st:'w'});setO(l);f.value='';document.getElementById('flbl').innerText=D[cL].pfl;b.disabled=false;b.innerText=D[cL].snh;shS(4);}else{b.disabled=false;b.innerText=D[cL].snh;alert('Ошибка: '+xhr.responseText);}};xhr.onerror=function(){b.disabled=false;b.innerText=D[cL].snh;alert('Нет сети!');};xhr.send(fd);});}
+function syncBot(){var l=getO();if(!l.length)return;fetch(API+'getUpdates?allowed_updates=["callback_query"]').then(function(r){return r.json();}).then(function(d){if(!d.ok||!d.result)return;var ch=false;d.result.forEach(function(u){var cb=u.callback_query;if(cb&&cb.data){var pts=cb.data.split('_'),act=pts.at(0),oid=Number(pts.at(1));l.forEach(function(o){if(o.id===oid){if(act==='ok'&&o.st!=='ok'){o.st='ok';ch=true;}if(act==='no'&&o.st!=='no_st'){o.st='no_st';ch=true;}}});fetch(API+'answerCallbackQuery?callback_query_id='+cb.id).catch(function(){});if(cb.message&&cb.message.caption){var nc=cb.message.caption.split('\n📌 СТАТУС:').at(0)+'\n📌 СТАТУС: '+(act==='ok'?'✅ УСПЕШНО':'❌ ЗАКАЗ ОТМЕНЁН');fetch(API+'editMessageCaption?chat_id='+C+'&message_id='+cb.message.message_id+'&caption='+encodeURIComponent(nc)).catch(function(){});}}});if(ch){setO(l);drawO();drawP();}}).catch(function(){});}
+function drawO(){
+  var l=getO(),b=document.getElementById('olist');
+  if(!l.length){b.innerHTML='<p style="text-align:center;color:var(--s);margin-top:30px">'+D[cL].emp+'</p>';return;}
+  b.innerHTML=l.map(function(o){
+    var ic=(o.g==='Free Fire')?'🔥':(o.g==='PUBG Mobile'?'🪖':'⭐');
+    var st=o.st||'w';
+    var sb=(st==='ok')?'rgba(34,197,94,.2);color:#4ade80':((st==='no_st')?'rgba(239,68,68,.2);color:#f87171':'rgba(234,179,8,.2);color:#facc15');
+    return '<div class="ocard"><div class="otop"><span class="oid">№'+o.id+'</span><span class="otime">🕒 '+o.dt+'</span></div><div class="omid"><div><div style="font-weight:900;font-size:15px">'+ic+' '+o.g+'</div><div style="font-size:13px;color:var(--s);margin-top:2px">'+o.p+'</div></div><div style="font-size:16px;font-weight:900;color:#e879f9">'+o.pr+' ₽</div></div><div class="obot"><span style="color:var(--s)">'+(o.g==='TG Звёзды'?'Ник: ':'ID: ')+'<b style="color:var(--t)">'+o.pid+'</b></span><span class="st" style="background:'+sb+'">'+D[cL][st]+'</span></div></div>';
+  }).join('');
+}
+function drawP(){
+  var l=getO();
+  document.getElementById('scnt').innerText=l.length;
+  document.getElementById('ssp').innerText=l.filter(function(o){return o.st==='ok';}).reduce(function(s,o){return s+Number(o.pr)},0);
+}
+setInterval(syncBot,7000);drawO();drawP();syncBot();
+</script>
+</body>
+</html>
